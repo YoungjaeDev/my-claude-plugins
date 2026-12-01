@@ -191,8 +191,9 @@
     button.reveal-btn:hover, button.reveal-btn:focus-visible { color: var(--bg); background: var(--accent); outline: none; }
     deck-panel { position: absolute; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(18, 20, 23, 0.72); }
     .deck-panel-box { width: 1400px; max-height: 880px; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5); }
-    .deck-panel-head { display: flex; align-items: center; gap: 24px; padding: 28px 40px 22px; border-bottom: 1px solid var(--rule); }
-    .deck-panel-head .kind { margin: 0; }
+    .deck-panel-head { display: flex; align-items: baseline; gap: 24px; padding: 28px 40px 22px; border-bottom: 1px solid var(--rule); }
+    .deck-panel-head .kind { margin: 0; align-self: baseline; }
+    .deck-panel-head > button { align-self: center; } /* the label and title share a baseline; the buttons stay centred */
     .deck-panel-head h3 { flex: 1; min-width: 0; padding: 0; font-size: var(--t-m); word-break: keep-all; }
     deck-panel button { font: 600 var(--t-2xs)/1.4 var(--font); color: var(--ink); background: var(--well); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 20px; cursor: pointer; }
     deck-panel button:hover, deck-panel button:focus-visible { border-color: var(--accent); outline: none; }
@@ -202,6 +203,8 @@
     /* A table sizes columns by min-content, which break-word ignores: a long token in a cell would widen the panel. */
     .deck-panel-body td, .deck-panel-body th { overflow-wrap: anywhere; }
     /* A quoted source (blockquote > p) reads apart from the body: rule on the left, well background, smaller grey text. */
+    /* Panel prose is one size: quotes, notes and source lines all read at --t-xs, code at --t-2xs. */
+    .deck-panel-body p, .deck-panel-body li { font-size: var(--t-xs); line-height: 1.55; }
     .deck-panel-body blockquote { padding: 16px 24px; border-left: 4px solid var(--rd-coral); border-radius: 0 8px 8px 0; background: var(--well); }
     .deck-panel-body blockquote p { font-size: var(--t-xs); color: var(--muted); }
     .deck-panel-body blockquote p + p { margin-top: 12px; }
@@ -209,6 +212,7 @@
     /* .reveal-box: a block on the slide folded until its button is clicked (a demo prompt). ?static=1 renders it
        open and print shows it open; the shell folds it again on every slide change. */
     .reveal-box { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    :is(ul, ol) + .reveal-box { margin-top: 28px; }
     .reveal-box > .reveal-body { display: none; flex-direction: column; gap: 16px; }
     .reveal-box.open > .reveal-body, html.static-view .reveal-box > .reveal-body { display: flex; }
     .reveal-box.open > button.reveal-btn::after { transform: rotate(135deg); }
@@ -227,6 +231,9 @@
         linear-gradient(var(--rule), var(--rule)) 0 var(--bar) / 100% 1px no-repeat,
         linear-gradient(var(--well), var(--well)) 0 0 / 100% var(--bar) no-repeat,
         var(--code-bg); }
+    /* pre.code.prompt: a natural-language prompt for an agent. Body font, so Korean words keep normal spacing
+       (the mono stack gives Hangul a proportional fallback but keeps wide monospace spaces). */
+    pre.code.prompt { font-family: var(--font); line-height: 1.6; }
     pre.code[data-label]::before { content: attr(data-label); position: absolute; left: 99px; top: 0; font-family: var(--font); font-size: var(--t-2xs); line-height: var(--bar); color: var(--muted); }
     pre.code > deck-copy { position: absolute; top: calc((var(--bar) - 32px) / 2); right: 12px; }
     deck-copy button { font: 600 var(--t-2xs)/1.25 var(--font); color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 2px 14px; cursor: pointer; }

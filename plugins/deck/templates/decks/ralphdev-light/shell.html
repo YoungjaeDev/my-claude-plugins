@@ -209,6 +209,7 @@
     /* .reveal-box: a block on the slide folded until its button is clicked (a demo prompt). ?static=1 renders it
        open and print shows it open; the shell folds it again on every slide change. */
     .reveal-box { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    :is(ul, ol) + .reveal-box { margin-top: 28px; }
     .reveal-box > .reveal-body { display: none; flex-direction: column; gap: 16px; }
     .reveal-box.open > .reveal-body, html.static-view .reveal-box > .reveal-body { display: flex; }
     .reveal-box.open > button.reveal-btn::after { transform: rotate(135deg); }

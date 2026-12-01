@@ -119,6 +119,7 @@ Shared classes:
 | `.tname` | a table name over a `table.data` or inside an `.fbox`: `<p class="tname"><code>posts</code>게시물</p>` |
 | `s` | an old value kept beside its replacement, e.g. the last child of a `.swap`: `<span><s>old</s> <span class="accent">new</span></span>` |
 | `pre.code` | `span.k` highlight, `span.c` comment |
+| `pre.code.prompt` | a natural-language prompt for an agent (Korean prose): body font instead of mono, so word spacing stays normal. A command stays plain `pre.code` |
 | `.accent` | the accent-colour text of deck-copy "표기는 하나로" |
 | `.key` | the yellow emphasis of the same rule |
 | `.mark` | see below |

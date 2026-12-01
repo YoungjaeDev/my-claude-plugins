@@ -15,15 +15,16 @@ The reviewer skips the 금지 표기 tables of `deck-copy.md` and `deck-local.md
 It judges every sentence of those slides (title, label, lead, items and the text inside figures and mockups) and the slide's form against these rules:
 
 - an explanation slide drawn as a picture, mockup or motion before a text list;
-- a service flow in the stack-diagram look;
+- a service flow, and the tech stack slide, in the stack-diagram look;
 - a capture title naming the screen plainly;
 - a chat capture redrawn as a mockup when its content is the point;
 - a gloss on each technical term and an everyday analogy for a development concept when the audience has no development background;
 - a number that says what it counts;
 - a deck title or section name that names what is learned ("does this title alone say what the audience learns?");
 - a panel button name that says what opens;
+- a 공식 문서 문장 panel only where its quote carries a warning, number or default the slide relies on;
 - case-person voice only on case slides, never on a section-cover lead or a practice goal;
-- in a report deck, no `.statement` slide without evidence and no 1st-person narration.
+- no 1st-person narration (내, 나, 저) on any slide; in a report deck, no `.statement` slide without evidence.
 
 ## Report deck as a whole
 

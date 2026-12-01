@@ -84,7 +84,7 @@ Anything else repeated twice belongs in `shell.html` as a class.
 |---|---|
 | Cover | `monitor`: `section.slide.cover > header.brandbar(img.monogram + img.wordmark) + h1 + p.subtitle + div.cover-ralph > img`. `ralphdev-light`: see below |
 | Agenda | `h2 + ol.agenda`. The shell adds one row per `SECTIONS` entry. Extra rows only: `li > span.no + h3`; a row before the sections is `li.pre`. Up to 5 rows stack in one column; 6–8 rows go to two columns of 4. Past 8 rows, or `li.pre` with 6 or more sections, the shell's agenda CSS has to change first |
-| Tech stack | right after the agenda, no `data-section`, no `span.kind`: `h2 + .body.stack > .card > span.icon(img) + h3 + p` (3–6 cards, logo + name + one line). The only slide that lists tool logos |
+| Tech stack | right after the agenda, no `data-section`, no `span.kind`: h2 + a `.boxflow` in the stack-diagram look (mockups-motion "Stack-diagram look"), 3–6 boxes, tools with one role share a box with their logos side by side, lines show what passes between tools. `.body.stack > .card > span.icon(img) + h3 + p` cards only when the tools pass nothing to each other. The only slide that names every tool |
 | Section cover | `section.slide.section-cover[data-section] > h2 + p.lead`. No logos |
 | Concept | `h2 + .body > ul.points`, or `.flow > .flow-step(strong + text)`; `.split` puts a figure beside it |
 | Procedure | `h2 + .body > ol.steps > li`; a command goes in `pre.code` inside the `li` |
